@@ -1,7 +1,7 @@
 import MainLayout from "../components/layout/MainLayout";
 import { useEffect, useState } from "react";
 import Card from "../components/molecules/Card";
-import Courses from "../Const/course";
+import Courses from "../const/course";
 
 import Hero from "../assets/images/HeroBG.jpg";
 import NewsLetter from "../assets/images/NewsLetter.jpg";
@@ -9,7 +9,9 @@ import NewsLetter from "../assets/images/NewsLetter.jpg";
 const Home = () => {
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [visibleCard, setVisibleCard] = useState(6);
-  const content = localStorage.getItem("courses") ? JSON.parse(localStorage.getItem("courses")) : Courses;
+  const content = localStorage.getItem("courses")
+    ? JSON.parse(localStorage.getItem("courses"))
+    : Courses;
 
   useEffect(() => {
     localStorage.setItem("courses", JSON.stringify(content));
